@@ -1,0 +1,22 @@
+services:
+  mariadb:
+    container_name: web-mariadb-5
+    hostname: mariadb
+    image: mariadb:10.5
+    restart: always
+    environment:
+      MARIADB_ROOT_PASSWORD: "${MARIADB_ROOT_PASSWORD:?Set MARIADB_ROOT_PASSWORD in .env}"
+      MARIADB_DATABASE: 5-WebCalculatorDb
+      MARIADB_USER: webdb
+      MARIADB_PASSWORD: "${MARIADB_PASSWORD:?Set MARIADB_PASSWORD in .env}"
+    ports:
+      - "0.0.0.0:5335:3306"
+
+  web:
+    container_name: web-app-calculator-5
+    hostname: app
+    build: ./05_Calculator
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=mariadb;Port=3306;Database=5-WebCalculatorDb;Uid=root;Pwd=${MARIADB_ROOT_PASSWORD:?Set MARIADB_ROOT_PASSWORD in .env};"
+    ports:
+      - "0.0.0.0:5005:5005"

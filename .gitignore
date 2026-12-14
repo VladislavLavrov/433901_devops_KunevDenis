@@ -9,3 +9,7 @@ packages/
 
 # Visual Studio 2022 cache/options directory
 .vs/
+
+# Local configuration and original report photographs
+.env
+/Docs/IncomingPhotos/

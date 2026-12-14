@@ -1,0 +1,15 @@
+name: kunev-lab3-server
+services:
+  web:
+    build: ./05_Calculator
+    ports:
+      - "5005:5005"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "Server=mariadb;Port=3306;Database=5-WebCalculatorDb;Uid=root;Pwd=${MARIADB_ROOT_PASSWORD:?Set MARIADB_ROOT_PASSWORD in .env};"
+      Kafka__ProducerSettings__BootstrapServers: "93.88.178.186:9094"
+      Kafka__ConsumerSettings__BootstrapServers: "93.88.178.186:9094"
+networks:
+  default:
+    external: true
+    name: "05_calculator_default"
